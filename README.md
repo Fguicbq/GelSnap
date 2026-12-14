@@ -19,12 +19,17 @@ Adjunta un gel o pide usar el ejemplo público de IMG_5280. Pega este mensaje.
 Usa GelSnap desde https://github.com/Fguicbq/GelSnap.
 Lee README.md y SKILL.md. Usa la captura adjunta o el ejemplo IMG_5280 si no adjunté una.
 Quiero un recorte rotulado con el marcador primero y una imagen por carril.
-Si puedes ejecutar Python, ejecuta el script del repositorio y entrégame los archivos.
-Si solo puedes consultar el repositorio, guíame con Colab o dame los comandos y
-el JSON necesario según los datos que puedas verificar.
+Responde brevemente, con un máximo de tres pasos.
+Si puedes ejecutar GelSnap, usa el script del repositorio y entrega los archivos generados.
+Si no puedes ejecutarlo, recomienda primero GelSnap en Colab, sin editar código:
+https://colab.research.google.com/github/Fguicbq/GelSnap/blob/main/GelSnap.ipynb
+Indica que ejecute la celda y pulse «Cargar mi gel». Si ya tiene un JSON de GelSnap,
+puede cargarlo junto con la imagen. Si solo tiene la foto, puede marcar el recorte
+y los pozos en pantalla. Para el ejemplo, basta con elegir «Probar con IMG_5280».
+Avisa en una frase si no pudiste generar los resultados.
 ```
 
-Si el chat puede abrir enlaces pero carece de un entorno de ejecución, puede explicar el flujo y preparar la configuración. El recorte se genera al ejecutar el script en Colab o en una terminal. Si el chat tampoco puede abrir GitHub, adjunta [SKILL.md](SKILL.md) y la captura para que pueda guiarte. Los asistentes que abren un clon local pueden empezar por [AGENTS.md](AGENTS.md).
+Si el asistente no puede ejecutar GelSnap, puedes abrir el [cuaderno de Colab](https://colab.research.google.com/github/Fguicbq/GelSnap/blob/main/GelSnap.ipynb) y cargar tu foto directamente. Los asistentes que abren un clon local pueden empezar por [AGENTS.md](AGENTS.md).
 
 ### Instalar como skill
 
