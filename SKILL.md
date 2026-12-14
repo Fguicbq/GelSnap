@@ -32,15 +32,16 @@ El archivo de entrada tiene este formato. Sustituye las coordenadas de ejemplo p
   "recorte": {"centro": [2001, 801], "tamano": [3085, 1067]},
   "material": "PCR",
   "carriles": [
-    {"x": 128, "marcador": "1 kb"},
-    {"x": 384},
-    {"x": 640, "etiqueta": "Control"}
+    {"x": 128, "marcador": "1 kb", "pozo_original": 8},
+    {"x": 384, "pozo_original": 7},
+    {"x": 640, "etiqueta": "Control", "pozo_original": 6}
   ]
 }
 ```
 
 - `imagen` puede ser absoluta o relativa al JSON. `centro` se mide tras aplicar la orientación EXIF y el espejo, y antes de enderezar. `angulo` gira el contenido en grados antihorarios alrededor de ese centro. `tamano` es el ancho y el alto finales en píxeles.
 - Cada `x` es el centro del pozo en el **recorte final**, medido desde su borde izquierdo. Anota todos los carriles visibles para que el mapa de orden corresponda a la hilera completa. Las tiras se separan en los puntos medios entre centros consecutivos.
+- El campo opcional `pozo_original` conserva en `trazabilidad.json` el número físico del pozo, contando desde 1 de izquierda a derecha en la captura orientada por EXIF, antes del espejo. Si se declara, inclúyelo en todos los carriles. Los números pueden tener saltos y aparecen en orden descendente si hay espejo. Se guardan en `carril_original`, mientras `carril_visible` sigue contando desde 1 en el recorte. Si se omite el campo, se mantiene la numeración anterior, relativa a los carriles incluidos.
 - `material` admite `"ADN"` o `"PCR"` para los encabezados LEV de 1 % y 1,5 %, respectivamente. Si no hay registro, usa `null` para el título genérico. Un `titulo` explícito puede indicar otra condición documentada.
 
 La salida conserva el origen por SHA-256 y registra el espejo, el giro y el mapa de carriles. El ajuste tonal opcional solo afecta a las copias de presentación. Conserva el recorte original y los carriles separados para cualquier revisión posterior. La etapa de GelGenie se ejecuta por separado, cuando corresponde. Usa un directorio de trabajo externo para copias y pruebas.

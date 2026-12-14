@@ -111,9 +111,18 @@ def definir_carriles(filas, ancho, espejo):
     cortes = [0] + [round((a+b)/2) for a, b in zip(xs, xs[1:])] + [ancho]
     if any(a >= b for a, b in zip(cortes, cortes[1:])):
         raise ValueError("Dos centros son demasiado próximos para separar sus carriles.")
+    pozos = [fila.get("pozo_original") for fila in filas]
+    if any("pozo_original" in fila for fila in filas):
+        if any(type(pozo) is not int or pozo < 1 for pozo in pozos):
+            raise ValueError("Indica un pozo_original entero positivo en todos los carriles.")
+        orden_original = pozos[::-1] if espejo else pozos
+        if any(a >= b for a, b in zip(orden_original, orden_original[1:])):
+            raise ValueError("Los números de pozo_original deben aumentar de izquierda a derecha en la captura sin espejo.")
+    else:
+        pozos = range(len(filas), 0, -1) if espejo else range(1, len(filas) + 1)
     mapa = []
     muestras = 0
-    for i, fila in enumerate(filas):
+    for i, (fila, pozo) in enumerate(zip(filas, pozos)):
         if "marcador" in fila:
             tipo = fila["marcador"]
             if tipo not in MARCADORES or "etiqueta" in fila:
@@ -124,7 +133,7 @@ def definir_carriles(filas, ancho, espejo):
             etiqueta = fila.get("etiqueta", f"M{muestras}")
         if not isinstance(etiqueta, str) or not etiqueta.strip() or not etiqueta.isprintable():
             raise ValueError("Cada etiqueta debe contener texto visible en una sola línea.")
-        mapa.append({"carril_visible": i+1, "carril_original": len(filas)-i if espejo else i+1,
+        mapa.append({"carril_visible": i+1, "carril_original": pozo,
                      "etiqueta": etiqueta, "rol": "marcador" if "marcador" in fila else "muestra",
                      "centro_x": xs[i], "limites_x": [cortes[i], cortes[i+1]]})
     return mapa

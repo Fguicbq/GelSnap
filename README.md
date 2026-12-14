@@ -9,7 +9,7 @@ GelSnap convierte una captura de electroforesis en un recorte rotulado y una ima
 | Asistente de IA en el navegador | Pega el mensaje de abajo con el enlace al repositorio. |
 | Asistente de terminal con soporte para Agent Skills | Instala `gelsnap` con el comando `npx skills`. |
 | Terminal con Python | Clona el repositorio y ejecuta el ejemplo local. |
-| Navegador con ejecución de Python | Abre el [cuaderno de Colab](https://colab.research.google.com/github/Fguicbq/GelSnap/blob/main/GelSnap.ipynb). |
+| Navegador, sin editar código | Abre [GelSnap en Colab](https://colab.research.google.com/github/Fguicbq/GelSnap/blob/main/GelSnap.ipynb), ejecuta la celda y pulsa **Cargar mi gel**. |
 
 ### Consultar a una IA con el enlace
 
@@ -28,7 +28,7 @@ Si el chat puede abrir enlaces pero carece de un entorno de ejecución, puede ex
 
 ### Instalar como skill
 
-Con Node.js disponible, ejecuta desde el proyecto donde quieres usarla. El instalador permite elegir entre los agentes compatibles que detecte. La instalación normal es por proyecto. Añade `-g` para instalarla para tu usuario.
+El [instalador `npx skills`](https://github.com/vercel-labs/skills#install-a-skill) requiere Node.js 22.20 o posterior. Comprueba tu versión con `node --version` y ejecuta el comando desde el proyecto donde quieres usar la skill. El instalador permite elegir entre los agentes compatibles que detecte. La instalación normal es por proyecto. Añade `-g` para instalarla para tu usuario.
 
 ```sh
 npx skills add Fguicbq/GelSnap --skill gelsnap --copy
@@ -49,9 +49,13 @@ python scripts/rotular.py rotular examples/img-5280/configuracion-ajuste.json sa
 
 Abre `salida-img-5280/comparacion.png` para ver el recorte original y el editado alineados. Para una captura propia, genera una vista con regla mediante `previsualizar` y prepara el JSON siguiendo [SKILL.md](SKILL.md#uso-del-script).
 
-### Ejecutar desde el navegador
+### Usar Colab sin editar código
 
-[Abre GelSnap en Colab](https://colab.research.google.com/github/Fguicbq/GelSnap/blob/main/GelSnap.ipynb) y ejecuta las celdas en orden. Puedes probar con IMG_5280 o cargar una captura propia, revisar la vista con reglas y descargar los resultados en un ZIP. Colab ejecuta el código y recibe las capturas en su entorno remoto. La opción de terminal permite trabajar con las capturas de forma local. [Cómo carga cuadernos Google Colab](https://research.google.com/colaboratory/faq.html)
+1. [Abre GelSnap en Colab](https://colab.research.google.com/github/Fguicbq/GelSnap/blob/main/GelSnap.ipynb), pulsa **▶** en la celda y elige **Cargar mi gel**. Para probarlo con una captura pública, elige **Probar con IMG_5280**.
+2. Si ya tienes el JSON de GelSnap, selecciona **la captura y su JSON juntos**. El cuaderno reutiliza el recorte y los carriles y genera el ZIP directamente.
+3. Si cargas solo la imagen, refleja la vista si el marcador está a la derecha, arrastra un recorte y marca los centros de los pozos. Para una hilera regular, marca los dos extremos, indica el total de pozos y pulsa **Repartir entre dos extremos**. Revisa las marcas y pulsa **Generar resultados**.
+
+El ZIP incluye la figura rotulada, el recorte limpio, una tira por carril y un JSON reutilizable. Puedes volver a cargar ese JSON junto con la misma captura. Colab recibe los archivos en su entorno remoto. Para procesarlos en tu equipo, usa la [terminal local](#ejecutar-en-cualquier-terminal-con-python). [Cómo carga cuadernos Google Colab](https://research.google.com/colaboratory/faq.html)
 
 ## Ejemplos del laboratorio
 
@@ -94,7 +98,7 @@ Los contornos verdes marcan solo la banda más intensa de cada carril de muestra
 1. **Orientar.** La vista previa muestra la captura completa con reglas en píxeles. Si el marcador está a la derecha, el espejo horizontal lo lleva a la izquierda y revierte el orden de los carriles.
 2. **Recortar y enderezar.** La configuración indica el centro, las dimensiones y el ángulo. El recorte conserva los pozos y la zona de migración visible. En las dos capturas de ejemplo se aplicó un enderezado leve.
 3. **Rotular.** Se indica el centro de cada pozo en el recorte. El marcador conserva su tipo y los carriles de muestra se numeran M1, M2, M3… o usan los identificadores declarados.
-4. **Separar los carriles.** El script corta entre los centros de pozos adyacentes y guarda una tira PNG por carril. El archivo de trazabilidad guarda la huella SHA-256 del original, los parámetros geométricos y la correspondencia con la fila original de pozos.
+4. **Separar los carriles.** El script corta entre los centros de pozos adyacentes y guarda una tira PNG por carril. La trazabilidad guarda la huella SHA-256 del original, los parámetros geométricos y el mapa de carriles. Si el recorte excluye pozos y conoces la posición física de cada carril, indica `pozo_original` en cada uno para conservar esos números en `carril_original`.
 
 ## Reproducir un ejemplo
 
